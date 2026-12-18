@@ -13,3 +13,21 @@ a{color:inherit;text-decoration:none}.glass{background:linear-gradient(135deg,rg
 @media(max-width:900px){.site-header nav{gap:14px}.site-header nav a{font-size:11px}.hero{grid-template-columns:1fr;gap:0;padding-top:65px}.hero-copy{text-align:center}.hero-copy>p{margin:auto}.hero-actions,.hero-note{justify-content:center}.hero-art{height:450px}.scroll-hint{left:50%;transform:translateX(-50%)}.frame-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.site-header{width:calc(100% - 20px);padding:8px 11px;top:7px}.brand img{width:38px;height:38px}.brand b{font-size:11px}.brand small{font-size:8px}.site-header nav{position:fixed;left:10px;right:10px;top:auto;bottom:8px;justify-content:space-around;gap:4px;padding:13px 5px;border:1px solid var(--line);border-radius:18px;background:#151525ed;backdrop-filter:blur(20px)}.site-header nav a{font-size:10px}.nav-order{font-size:10px;padding:8px 10px}.hero{width:calc(100% - 32px);min-height:auto;padding:75px 0 75px}.hero h1{font-size:46px;letter-spacing:-2px}.hero-copy>p{font-size:13px}.hero-art{height:390px;transform:scale(.9);margin:-5px -15px}.frame-front{width:205px}.abstract-photo{height:245px}.frame-back{width:175px}.photo-two{height:200px}.chip-top{right:0;top:50px}.chip-bottom{bottom:35px}.intro{margin:15px auto 55px}.intro h2,.section-heading h2,.contact-card h2{font-size:34px}.section-block{width:calc(100% - 30px);padding:30px 0 55px}.section-heading{display:block}.section-heading>p{margin-top:8px}.offer-grid{grid-template-columns:1fr}.offer-card{padding:24px}.frame-grid{grid-template-columns:repeat(2,1fr);gap:10px}.product-card{padding:12px 8px}.service-grid{grid-template-columns:repeat(2,1fr);gap:10px}.service-card{padding:17px;min-height:155px}.contact-section{width:calc(100% - 30px);margin-bottom:70px}.contact-card{padding:45px 18px}.contact-details{gap:10px 15px}.whatsapp-float{bottom:75px;right:15px;width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+
+/* FIX: Make website content visible */
+.reveal {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+}
+
+section,
+section h2,
+.frame-container,
+.frame-card,
+.services,
+.services > div,
+footer {
+    visibility: visible;
+}
