@@ -31,3 +31,204 @@ section h2,
 footer {
     visibility: visible;
 }
+
+
+/* =================================
+   AVANTHIKA DIGITAL
+   PREMIUM 3D UPGRADE
+================================= */
+
+/* Cinematic background lighting */
+body:before {
+    background:
+      radial-gradient(ellipse at 15% 15%, #6842a0 0, transparent 38%),
+      radial-gradient(ellipse at 90% 40%, #146b79 0, transparent 35%),
+      radial-gradient(ellipse at 50% 100%, #46301f 0, transparent 40%),
+      linear-gradient(140deg, #080914, #111326 55%, #080914);
+    animation: premiumLight 12s ease-in-out infinite alternate;
+}
+
+@keyframes premiumLight {
+    from { background-position: 0% 0%; }
+    to { background-position: 100% 100%; }
+}
+
+/* 3D Hero photo frames */
+.hero-art {
+    perspective: 1400px;
+    transform-style: preserve-3d;
+}
+
+.photo-frame {
+    transform-style: preserve-3d;
+    box-shadow:
+      0 35px 80px #000b,
+      0 0 25px #e8c98a22,
+      inset 0 1px 4px #fff;
+    transition: box-shadow .5s ease;
+}
+
+.photo-frame:hover {
+    box-shadow:
+      0 45px 100px #000c,
+      0 0 35px #e8c98a66;
+}
+
+/* Premium glass cards */
+.offer-card,
+.product-card,
+.service-card {
+    position: relative;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition:
+      transform .45s cubic-bezier(.2,.8,.2,1),
+      border-color .4s,
+      box-shadow .4s;
+}
+
+.offer-card:hover,
+.product-card:hover,
+.service-card:hover {
+    transform: perspective(1000px)
+      translateY(-10px)
+      rotateX(3deg)
+      rotateY(-3deg);
+    border-color: #e8c98a99;
+    box-shadow:
+      0 25px 60px #0009,
+      0 0 25px #a98bff22,
+      inset 0 1px #ffffff44;
+}
+
+/* Glass shine effect */
+.offer-card:before,
+.product-card:before,
+.service-card:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 65%;
+    height: 100%;
+    background: linear-gradient(
+      110deg,
+      transparent,
+      #ffffff15,
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left .8s ease;
+    pointer-events: none;
+}
+
+.offer-card:hover:before,
+.product-card:hover:before,
+.service-card:hover:before {
+    left: 150%;
+}
+
+/* 3D buttons */
+.primary-btn,
+.offer-card button,
+.product-card button,
+.nav-order {
+    transition: all .3s ease;
+}
+
+.primary-btn:hover,
+.offer-card button:hover,
+.product-card button:hover,
+.nav-order:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 12px 35px #e8c98a55;
+}
+
+/* Floating frame animation */
+.frame-front {
+    animation: premiumFloat 5s ease-in-out infinite;
+}
+
+.frame-back {
+    animation: premiumFloatBack 7s ease-in-out infinite;
+}
+
+@keyframes premiumFloat {
+    0%, 100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -18px;
+    }
+}
+
+@keyframes premiumFloatBack {
+    0%, 100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -13px;
+    }
+}
+
+/* Mini photo frames */
+.mini-frame {
+    transition: transform .4s ease, box-shadow .4s ease;
+}
+
+.product-card:hover .mini-frame {
+    transform: perspective(600px)
+      rotateY(12deg)
+      rotateX(5deg)
+      scale(1.08);
+    box-shadow: 12px 18px 30px #0009;
+}
+
+/* Premium header */
+.site-header {
+    box-shadow:
+      0 15px 45px #0005,
+      inset 0 1px #ffffff22;
+    transition: .4s ease;
+}
+
+/* Contact glow */
+.contact-card {
+    box-shadow:
+      0 25px 80px #0006,
+      inset 0 1px #ffffff22;
+}
+
+/* WhatsApp floating glow */
+.whatsapp-float {
+    animation: whatsappPulse 2.5s infinite;
+}
+
+@keyframes whatsappPulse {
+    0%, 100% {
+      box-shadow: 0 8px 30px #20c87955;
+    }
+    50% {
+      box-shadow:
+        0 8px 40px #20c879aa,
+        0 0 20px #20c87955;
+    }
+}
+
+/* Mobile performance */
+@media(max-width:600px) {
+    .offer-card:hover,
+    .product-card:hover,
+    .service-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* Accessibility */
+@media(prefers-reduced-motion:reduce) {
+    .frame-front,
+    .frame-back,
+    .whatsapp-float {
+        animation: none;
+    }
+}
