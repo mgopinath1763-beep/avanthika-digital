@@ -1,0 +1,13 @@
+
+{
+  "id": "/avanthika-digital/",
+  "name": "Avanthika Digital",
+  "short_name": "Avanthika",
+  "description": "Photo Frames, Birthday Editing and Digital Design",
+  "start_url": "/avanthika-digital/",
+  "scope": "/avanthika-digital/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#080914",
+  "theme_color": "#080914"
+}
