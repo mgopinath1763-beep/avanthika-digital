@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080914">
+  <title>Flex Background Store | Avanthika Digital</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { background:#080914; color:white; font-family:Arial,sans-serif; margin:0; }
+    header { padding:20px; text-align:center; background:#151526; }
+    h1 { color:#e7bd67; }
+    .intro { text-align:center; padding:25px 12px; }
+    .categories { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; padding:10px; }
+    .categories button,.buy {
+      background:#d9ae54; color:#111; border:0; padding:12px 18px;
+      border-radius:8px; font-weight:bold; cursor:pointer;
+    }
+    .products { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:15px; padding:16px; }
+    .item { background:#191929; border:1px solid #38334b; border-radius:12px; padding:10px; text-align:center; }
+    .preview { aspect-ratio:4/3; background:#29293c; display:grid; place-items:center; color:#d9ae54; border-radius:8px; }
+    .item h3 { font-size:16px; }
+    .price { color:#e7bd67; font-size:20px; font-weight:bold; }
+    .buy { width:100%; margin-top:8px; }
+    .note { text-align:center; color:#bbb; padding:20px; font-size:13px; }
+    a { color:inherit; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html">← Back to Avanthika Digital</a>
+    <h1>AVANTHIKA DIGITAL</h1>
+    <p>Premium Flex Background Store</p>
+  </header>
+
+  <section class="intro">
+    <h2>Choose Your Background ✨</h2>
+    <p>Preview பாருங்கள் • விலை தேர்வு செய்யுங்கள் • WhatsApp மூலம் Order செய்யுங்கள்</p>
+  </section>
+
+  <div class="categories">
+    <button onclick="filterItems('all')">All</button>
+    <button onclick="filterItems('wedding')">Wedding</button>
+    <button onclick="filterItems('birthday')">Birthday</button>
+    <button onclick="filterItems('baby')">Baby</button>
+    <button onclick="filterItems('function')">Function</button>
+  </div>
+
+  <section class="products">
+    <article class="item" data-category="wedding">
+      <div class="preview">Wedding Preview 01</div>
+      <h3>Wedding Background 01</h3>
+      <p class="price">₹49</p>
+      <button class="buy" onclick="buy('Wedding Background 01',49)">Buy Now</button>
+    </article>
+
+    <article class="item" data-category="birthday">
+      <div class="preview">Birthday Preview 01</div>
+      <h3>Birthday Background 01</h3>
+      <p class="price">₹99</p>
+      <button class="buy" onclick="buy('Birthday Background 01',99)">Buy Now</button>
+    </article>
+
+    <article class="item" data-category="baby">
+      <div class="preview">Baby Preview 01</div>
+      <h3>Baby Background 01</h3>
+      <p class="price">₹149</p>
+      <button class="buy" onclick="buy('Baby Background 01',149)">Buy Now</button>
+    </article>
+
+    <article class="item" data-category="function">
+      <div class="preview">Function Preview 01</div>
+      <h3>Function Background 01</h3>
+      <p class="price">₹49</p>
+      <button class="buy" onclick="buy('Function Background 01',49)">Buy Now</button>
+    </article>
+  </section>
+
+  <p class="note">
+    Payment Screenshot WhatsApp-ல் அனுப்பவும். Payment உறுதி செய்த பிறகு HD Original வழங்கப்படும்.
+  </p>
+
+  <script>
+    function filterItems(category) {
+      document.querySelectorAll('.item').forEach(item => {
+        item.style.display =
+          category === 'all' || item.dataset.category === category
+            ? 'block' : 'none';
+      });
+    }
+
+    function buy(name, price) {
+      const message =
+        `Hi Avanthika Digital! I want to buy ${name}. Price: ₹${price}. Please share payment details.`;
+      window.open(
+        'https://wa.me/919150359377?text=' + encodeURIComponent(message),
+        '_blank'
+      );
+    }
+  </script>
+</body>
+</html>
